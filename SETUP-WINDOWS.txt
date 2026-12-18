@@ -1,0 +1,30 @@
+SUPPLYSPHERE — WINDOWS ONE-COMMAND START
+
+PREREQUISITES (install once):
+1. Node.js 20 LTS or newer: https://nodejs.org
+2. Python 3.10 or newer: https://www.python.org/downloads/ (enable Add Python to PATH)
+3. PostgreSQL 14 or newer for Windows: https://www.postgresql.org/download/windows/
+   Install the PostgreSQL Server and Command Line Tools. Keep the postgres user's password.
+
+START (no project-file editing):
+1. Extract SupplySphere.zip.
+2. Open the extracted SupplySphere folder in File Explorer.
+3. Click the address bar, type powershell, press Enter.
+4. Run:
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\RUN-SUPPLYSPHERE.ps1
+5. Enter your local PostgreSQL postgres-user password when prompted. The script creates the local .env,
+   database, schema, sample data, installs dependencies, and opens the app. No Docker is used.
+
+LOCAL URLS:
+Website:       http://localhost:5173
+API health:    http://localhost:4000/api/health
+Planning docs: http://localhost:8000/docs
+
+DEMO ADMIN:
+admin@supplysphere.local
+Supply@12345
+
+If the script says PostgreSQL service is missing, install PostgreSQL with Command Line Tools. If it says
+password/connection failed, verify the postgres password and that the service listens on localhost:5432.
+The app is local-only by default. Change the demo password before exposing it to any network.

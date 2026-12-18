@@ -1,0 +1,33 @@
+name: SupplySphere CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  api-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install --prefix apps/api
+      - run: node --check apps/api/src/server.js
+      - run: npm test --prefix apps/api
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install --prefix apps/web
+      - run: npm run build --prefix apps/web
+  planning-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r services/planning/requirements.txt
+      - run: pytest app/test_main.py
+        working-directory: services/planning

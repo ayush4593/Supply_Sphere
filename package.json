@@ -1,0 +1,5 @@
+{
+  "name":"supplysphere","version":"1.0.0","private":true,
+  "scripts":{"install:all":"npm install --prefix apps/api && npm install --prefix apps/web","dev":"concurrently \"npm run dev --prefix apps/api\" \"npm run dev --prefix apps/web\"","start":"npm start --prefix apps/api","build":"npm run build --prefix apps/web","test":"npm test --prefix apps/api && npm test --prefix apps/web"},
+  "devDependencies":{"concurrently":"^9.1.2"}
+}

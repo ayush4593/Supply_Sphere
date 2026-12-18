@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "SupplySphere Operations API",
+    "description": "Local API collection for authentication, procurement, inventory, production, quality, planning and incident diagnostics.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api" },
+    { "key": "token", "value": "" },
+    { "key": "purchaseOrderId", "value": "1" },
+    { "key": "productItemId", "value": "4" },
+    { "key": "warehouseId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    {
+      "name": "Authentication",
+      "item": [
+        { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Operator\",\n  \"email\": \"operator@example.com\",\n  \"password\": \"ChangeMe12345\"\n}" }, "url": "{{baseUrl}}/auth/register" } },
+        { "name": "Login (stores token)", "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@supplysphere.local\",\n  \"password\": \"Supply@12345\"\n}" }, "url": "{{baseUrl}}/auth/login" } },
+        { "name": "Me", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/me" } },
+        { "name": "Logout", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Operations",
+      "item": [
+        { "name": "Dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/dashboard" } },
+        { "name": "Inventory", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/inventory" } },
+        { "name": "Low stock", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/reports/low-stock" } },
+        { "name": "MRP calculation", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"product_item_id\": {{productItemId}},\n  \"warehouse_id\": {{warehouseId}},\n  \"demand\": 10\n}" }, "url": "{{baseUrl}}/planning/mrp" } },
+        { "name": "Incident diagnostic", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"scenario\": \"stock_mismatch\"\n}" }, "url": "{{baseUrl}}/incidents/run" } }
+      ]
+    }
+  ]
+}
